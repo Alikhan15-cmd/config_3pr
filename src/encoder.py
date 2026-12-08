@@ -1,11 +1,11 @@
 """Encode UVM instructions as four-byte little-endian machine words."""
 
-from src.assembler import Instruction
+from src.assembler import Instruction, LOAD_CONST_OPCODE
 
 
 def encode_instruction(instruction: Instruction) -> bytes:
     """Place A, B and C in their specified bit positions."""
-    c_shift = 27 if instruction.a == 4 else 10
+    c_shift = 27 if instruction.a == LOAD_CONST_OPCODE else 10
     word = instruction.a | (instruction.b << 5)
     word |= instruction.c << c_shift
     return word.to_bytes(4, byteorder="little")

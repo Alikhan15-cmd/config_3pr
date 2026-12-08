@@ -1,0 +1,13 @@
+program:
+  - command: load_const
+    B: 354
+    C: 11
+  - command: read_mem
+    B: 3
+    C: 288
+  - command: write_mem
+    B: 13
+    C: 24
+  - command: shift_left
+    B: 5
+    C: 28
